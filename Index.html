@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rachel 藝術美甲工作室 - 台大公館商圈 1對1高質感藝術光療美甲</title>
+    <style>
+        :root {
+            /* 柔奢玫金 ✕ 流金粉墨質感配色 */
+            --primary-rose: #a84860;
+            --deep-rose: #7a2d42;
+            --champagne-gold: #d4af37;
+            --soft-pink: #fdf0f3;
+            --text-dark: #2a181f;
+            --text-gray: #5a4249;
+            --neon-line: #06c755;
+            --ig-pink: linear-gradient(135deg, #e1306c, #f77737);
+            --fb-blue: #1877f2;
+            --google-maps: #ea4335;
+            --card-bg: rgba(255, 255, 255, 0.88);
+            --card-border: rgba(212, 175, 55, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        body {
+            /* 固定使用背景圖，兼具視覺震撼與高可讀性 */
+            background: url('bg_pink_gold.jpg') center/cover fixed no-repeat, linear-gradient(135deg, #fdf2f4 0%, #fbf0f2 50%, #f7e6eb 100%);
+            color: var(--text-dark);
+            line-height: 1.65;
+            padding-bottom: 70px;
+        }
+
+        /* 女性化法式導覽列 (四合一精品跳轉鈕) */
+        .top-nav {
+            background: rgba(253, 240, 243, 0.88);
+            border-bottom: 1px solid var(--card-border);
+            padding: 12px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .brand-logo {
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: var(--primary-rose);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            letter-spacing: 1px;
+        }
+
+        .brand-logo span {
+            color: var(--champagne-gold);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 800;
+            padding: 6px 12px;
+            border-radius: 20px;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .nav-fb {
+            background: #e8f0fe;
+            color: #1877f2;
+            border: 1px solid rgba(24, 119, 242, 0.3);
+        }
+
+        .nav-ig {
+            background: #fce8f0;
+            color: #d62976;
+            border: 1px solid rgba(214, 41, 118, 0.3);
+        }
+
+        .nav-maps {
+            background: #fef0f0;
+            color: #ea4335;
+            border: 1px solid rgba(234, 67, 53, 0.3);
+        }
+
+        .nav-line {
+            background: #e6f9ed;
+            color: #009933;
+            border: 1px solid rgba(6, 199, 85, 0.4);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+
+        /* Hero 主視覺區塊 */
+        .hero-section {
+            position: relative;
+            background: linear-gradient(180deg, rgba(253,240,243,0.3) 0%, rgba(253,240,243,0.88) 100%), url('hero_bg.jpg') center/cover no-repeat;
+            padding: 95px 20px 55px;
+            text-align: center;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid var(--champagne-gold);
+            color: var(--primary-rose);
+            font-size: 0.85rem;
+            font-weight: 800;
+            padding: 6px 18px;
+            border-radius: 20px;
+            margin-bottom: 18px;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.15);
+        }
+
+        .hero-title {
+            font-size: 2.3rem;
+            font-weight: 900;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .hero-title span {
+            color: var(--primary-rose);
+            background: linear-gradient(135deg, var(--primary-rose), var(--deep-rose));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            max-width: 650px;
+            margin: 0 auto 30px;
+            color: var(--text-gray);
+            font-size: 1.02rem;
+            line-height: 1.7;
+            font-weight: 500;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--neon-line), #009933);
+            color: #fff;
+            font-weight: 800;
+            font-size: 1rem;
+            padding: 14px 26px;
+            border-radius: 25px;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(6, 199, 85, 0.35);
+            transition: transform 0.2s;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #e1306c, #c13584);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 1rem;
+            padding: 14px 26px;
+            border-radius: 25px;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(225, 48, 108, 0.3);
+            transition: transform 0.2s;
+        }
+
+        .btn-primary:hover, .btn-secondary:hover {
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-tag {
+            color: var(--champagne-gold);
+            font-size: 0.85rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            color: var(--primary-rose);
+            font-weight: 800;
+        }
+
+        /* 毛玻璃極致透光卡片 */
+        .story-card, .menu-card, .craft-item, .review-card {
+            background: var(--card-bg) !important;
+            backdrop-filter: blur(12px) !important;
+            -webkit-backdrop-filter: blur(12px) !important;
+            border: 1px solid var(--card-border) !important;
+            box-shadow: 0 8px 30px rgba(168, 72, 96, 0.1) !important;
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        /* 品牌故事卡片 */
+        .story-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            margin-bottom: 50px;
+        }
+
+        .story-img {
+            width: 100%;
+            height: 100%;
+            min-height: 340px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .story-content {
+            padding: 30px 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .story-content h3 {
+            font-size: 1.25rem;
+            color: var(--primary-rose);
+            margin-bottom: 14px;
+            line-height: 1.45;
+        }
+
+        .story-content p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            line-height: 1.65;
+            margin-bottom: 12px;
+        }
+
+        .story-highlight {
+            color: var(--primary-rose);
+            font-weight: 700;
+            border-left: 3px solid var(--champagne-gold);
+            padding-left: 10px;
+            margin-top: 5px;
+        }
+
+        /* 服務價目展示網格 */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .menu-card {
+            transition: transform 0.3s, border-color 0.3s;
+            border-radius: 14px;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--champagne-gold) !important;
+        }
+
+        .menu-img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .menu-body {
+            padding: 18px;
+        }
+
+        .menu-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-price {
+            color: var(--primary-rose);
+            font-size: 1.15rem;
+            font-weight: 900;
+        }
+
+        .menu-desc {
+            color: var(--text-gray);
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        /* 職人三大堅持卡片 */
+        .craft-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 18px;
+            margin-bottom: 50px;
+        }
+
+        .craft-item {
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .craft-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .craft-title {
+            font-size: 1.05rem;
+            color: var(--primary-rose);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .craft-desc {
+            font-size: 0.85rem;
+            color: var(--text-gray);
+            line-height: 1.55;
+        }
+
+        /* 顧客好評見證區塊 */
+        .review-card {
+            padding: 28px;
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 22px;
+            align-items: center;
+            margin-bottom: 50px;
+        }
+
+        .review-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .review-quote {
+            font-size: 1rem;
+            color: var(--text-dark);
+            font-style: italic;
+            line-height: 1.65;
+            margin-bottom: 10px;
+        }
+
+        .review-author {
+            color: var(--primary-rose);
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        /* 哥吉拉獨家促銷福利卡片 */
+        .godzilla-banner {
+            background: rgba(255, 255, 255, 0.94) !important;
+            backdrop-filter: blur(12px) !important;
+            border: 2px solid var(--neon-line) !important;
+            border-radius: 18px;
+            padding: 32px 20px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(6, 199, 85, 0.2) !important;
+            margin-bottom: 40px;
+        }
+
+        .godzilla-tag {
+            background: var(--neon-line);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.8rem;
+            padding: 4px 12px;
+            border-radius: 12px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .godzilla-title {
+            font-size: 1.5rem;
+            color: var(--primary-rose);
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .godzilla-desc {
+            color: var(--text-gray);
+            font-size: 0.92rem;
+            max-width: 580px;
+            margin: 0 auto 18px;
+            line-height: 1.6;
+        }
+
+        .btn-godzilla {
+            background: var(--neon-line);
+            color: #ffffff;
+            font-weight: 900;
+            font-size: 1.05rem;
+            padding: 13px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(6, 199, 85, 0.35);
+        }
+
+        /* 頁尾資訊 */
+        footer {
+            border-top: 1px solid var(--card-border);
+            padding: 25px 20px;
+            text-align: center;
+            color: var(--text-gray);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .story-card, .review-card {
+                grid-template-columns: 1fr;
+            }
+            .hero-title {
+                font-size: 1.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 頂部導覽列 (女性化四合一精品跳轉導航) -->
+    <nav class="top-nav">
+        <a href="index.html" class="brand-logo">✨ Rachel <span>藝術美甲工作室</span></a>
+        <div class="nav-actions">
+            <a href="https://facebook.com" target="_blank" class="nav-btn nav-fb">🔵 FB 粉專</a>
+            <a href="https://instagram.com" target="_blank" class="nav-btn nav-ig">🌸 IG 作品</a>
+            <a href="https://maps.google.com" target="_blank" class="nav-btn nav-maps">📍 5星地圖</a>
+            <a href="https://lin.ee/rachelnail" target="_blank" class="nav-btn nav-line">🟢 LINE 預約</a>
+        </div>
+    </nav>
+
+    <!-- Hero 主視覺 Banner -->
+    <section class="hero-section">
+        <div class="hero-badge">💎 台大公館商圈熱推 1對1高質感藝術光療</div>
+        <h1 class="hero-title">翻轉名校光環 ✕ 十指方寸間的宇宙<br><span>Rachel 藝術美甲工作室</span></h1>
+        <p class="hero-desc">台大畢業創辦人 Rachel 親自執照服務 ✕ 100% 日本進口低敏凝膠 ✕ 拋棄式衛生耗材。<br>用精雕細琢的藝術手藝，在微小的指甲上為您打造專屬的小宇宙！</p>
+        <div class="hero-cta-group">
+            <a href="https://lin.ee/rachelnail" class="btn-primary" target="_blank">🟢 LINE 線上預約 (專屬時段點選)</a>
+            <a href="https://instagram.com" class="btn-secondary" target="_blank">🌸 IG 查看最新手繪款式風格</a>
+        </div>
+    </section>
+
+    <div class="container">
+
+        <!-- 品牌故事區塊 -->
+        <div class="section-header">
+            <div class="section-tag">OUR STORY</div>
+            <h2 class="section-title">創辦人 Rachel 的美甲小宇宙故事</h2>
+        </div>
+
+        <div class="story-card">
+            <img src="story_img.jpg" alt="Rachel專注在美甲檯前細心繪製光療作品特寫" class="story-img">
+            <div class="story-content">
+                <h3>「把畢業證書換成美甲燈，在十指方寸間活出最閃耀的自己。」</h3>
+                <p><strong>【從台大學霸，到十指藝術家】</strong><br>
+                從小是長輩口中的第一名，但論文與考試讓 Rachel 感到窒息。直到大學畢業前夕在舞會前做了人生第一次凝膠美甲，當光療燈亮起的那一刻，她被指尖上的精美感震撼——原來小小的指甲也能擁有專屬的小宇宙！</p>
+                
+                <p><strong>【頂級低敏耗材，透明公開價目與 5 星好評】</strong><br>
+                頂著壓力在台大附近開了「Rachel 藝術美甲工作室」。透過 I DOOR 24H 數位門面透明公開服務價目與手繪作品集，讓每位女孩都能安心預約，在極致乾淨舒壓的空間裡寵愛自己。</p>
+                
+                <p class="story-highlight">
+                「不走別人鋪好的路，我用自己的雙手，為每一位女孩雕琢獨一無二的閃耀光彩。」
+                </p>
+            </div>
+        </div>
+
+        <!-- 服務價目區塊 -->
+        <div class="section-header">
+            <div class="section-tag">SERVICES & PRICES</div>
+            <h2 class="section-title">Rachel 藝術美甲 服務與價目表</h2>
+        </div>
+
+        <div class="menu-grid">
+            <div class="menu-card">
+                <img src="service_gel.jpg" alt="Rachel專屬手繪藝術造型凝膠美甲展示" class="menu-img">
+                <div class="menu-body">
+                    <div class="menu-title">
+                        Rachel 專屬手繪藝術造型凝膠
+                        <span class="menu-price">$1,680 起</span>
+                    </div>
+                    <p class="menu-desc">含手部基礎保養、指緣修護、專屬手繪紋理/金箔貓眼/日系精緻暈染。</p>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img src="service_french.jpg" alt="經典法式與貓眼光療單色美甲作品" class="menu-img">
+                <div class="menu-body">
+                    <div class="menu-title">
+                        經典法式 / 貓眼單色光療美甲
+                        <span class="menu-price">$1,280</span>
+                    </div>
+                    <p class="menu-desc">採用日本進口低敏凝膠，質地飽滿透亮，多達百種熱門流行質感色號供選擇。</p>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img src="service_care.jpg" alt="日式深層手部保養與嫩膚蜜蠟護理" class="menu-img">
+                <div class="menu-body">
+                    <div class="menu-title">
+                        日式深層手部保養 + 嫩膚蜜蠟
+                        <span class="menu-price">$980</span>
+                    </div>
+                    <p class="menu-desc">甘皮溫和修整、甲面去角質、深層蜜蠟滋養保濕，還原細緻柔嫩雙手。</p>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img src="service_menu.jpg" alt="店內流金粉大理石美甲服務價目看板" class="menu-img">
+                <div class="menu-body">
+                    <div class="menu-title">
+                        完整服務與卸甲價目看板
+                        <span class="menu-price">透明公開</span>
+                    </div>
+                    <p class="menu-desc">本店卸甲續做 $400 / 他店卸甲 $600。全品項不隱藏收費，消費最安心。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 職人三大堅持 -->
+        <div class="section-header">
+            <div class="section-tag">OUR COMMITMENT</div>
+            <h2 class="section-title">Rachel 的 3 大品質堅持</h2>
+        </div>
+
+        <div class="craft-grid">
+            <div class="craft-item">
+                <span class="craft-icon">💅</span>
+                <div class="craft-title">100% 日本進口低敏無毒凝膠</div>
+                <div class="craft-desc">嚴選日本頂級大廠牌凝膠，不刺鼻不傷甲，孕婦也能安心享受美甲。</div>
+            </div>
+            <div class="craft-item">
+                <span class="craft-icon">✨</span>
+                <div class="craft-title">一人一套拋棄式衛生耗材</div>
+                <div class="craft-desc">磨棒與指緣磨頭每人專屬使用，醫療級高溫消毒設備，衛生安全無虞。</div>
+            </div>
+            <div class="craft-item">
+                <span class="craft-icon">🍵</span>
+                <div class="craft-title">1 對 1 靜謐獨立美甲空間</div>
+                <div class="craft-desc">溫馨舒壓環境，提供現泡花草茶與舒適靠枕，讓保養過程成為身心SPA。</div>
+            </div>
+        </div>
+
+        <!-- 顧客好評見證區塊 -->
+        <div class="review-card">
+            <img src="oil_gift.jpg" alt="特調天然有機指緣油禮盒包裝" class="review-img">
+            <div>
+                <div class="review-quote">「Rachel 的手繪美甲真的像藝術品！暈染細緻到不行，而且持久度超棒！LINE 上面價錢寫得超清楚，做完還拿到她親自特調的指緣油，擦完手指香微甜超舒服，Google 五星好評名不虛傳！」</div>
+                <div class="review-author">—— 台大商圈常客 林小姐 5 星好評讚譽</div>
+            </div>
+        </div>
+
+        <!-- 哥吉拉獨家促銷福利卡片 -->
+        <div class="godzilla-banner">
+            <span class="godzilla-tag">🦖 哥吉拉首月好評獨家福利</span>
+            <h3 class="godzilla-title">留 Google 5 星好評 ➔ 現領「Rachel 特調天然有機指緣油乙瓶」！</h3>
+            <p class="godzilla-desc">凡施作完美甲掃碼出示哥吉拉專屬二維碼並留下 Google 5 星好評，Rachel 現場免費招待「特調有機花萃指緣油乙瓶 (價值 $350)」！還能自動加入 LINE 隨時查看當月最新限定優惠款式！</p>
+            <a href="https://lin.ee/rachelnail" class="btn-godzilla" target="_blank">⚡ 點此加 LINE 領取指緣油兌換券</a>
+        </div>
+
+    </div>
+
+    <!-- 頁尾 -->
+    <footer>
+        <p>© 2026 RACHEL NAIL ART STUDIO Rachel 藝術美甲工作室 All Rights Reserved.</p>
+        <p style="margin-top: 5px; color: #666;">Powered by I DOOR 印鈔怪獸 24H 極速數位門面</p>
+    </footer>
+
+</body>
+</html>
